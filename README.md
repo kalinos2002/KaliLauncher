@@ -4,7 +4,7 @@ An open-source Minecraft launcher for managing modded profiles across **CurseFor
 
 The goal is compatibility: if a mod is blocked or missing on one platform, KaliLauncher looks for it on the other one (and on public GitHub releases), so your modpack keeps working.
 
-> **Status: early / experimental.** Developed mainly on Windows. Linux packages are built but not yet tested on every distribution.
+> **Status: early / experimental.** Developed mainly on Windows. Linux packages are in .deb ant for arch in .zst. Tested on every os that im developing it (Virtual Machines).
 
 ## Features
 
