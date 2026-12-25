@@ -1,0 +1,4 @@
+# build (EXE, Windows zip, .deb, Arch)
+-r requirements.txt
+pyinstaller
+zstandard

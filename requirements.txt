@@ -1,0 +1,5 @@
+# runtime
+PySide6
+requests
+pillow
+minecraft-launcher-lib==8.0
