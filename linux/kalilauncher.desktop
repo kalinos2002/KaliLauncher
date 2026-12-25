@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=KaliLauncher
+Comment=Launcher Minecrafta z modami
+Exec=kalilauncher
+Icon=kalilauncher
+Terminal=false
+Categories=Game;

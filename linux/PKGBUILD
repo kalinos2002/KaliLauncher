@@ -1,0 +1,24 @@
+# Maintainer: KalinosV
+# Budowanie: ./build_arch.sh   (wymaga makepkg; -s instaluje zależności budowania)
+pkgname=kalilauncher
+pkgver=1.0
+pkgrel=1
+pkgdesc="KaliLauncher - launcher Minecrafta z modami"
+arch=('any')
+license=('custom')
+depends=('python' 'python-pip' 'xcb-util-cursor' 'xcb-util-image' 'xcb-util-renderutil' 'xcb-util-wm' 'xcb-util-keysyms' 'libxkbcommon-x11' 'mesa' 'fontconfig' 'freetype2' 'dbus')
+options=('!strip' '!debug')
+
+package() {
+    # ścieżki podaje build_arch.sh (startdir nie jest już gwarantowany w nowym makepkg)
+    local root="${KALI_ROOT:?uruchom przez build_arch.sh}"
+    local here="${KALI_HERE:?uruchom przez build_arch.sh}"
+    install -dm755 "$pkgdir/usr/share/kalilauncher" "$pkgdir/usr/bin" \
+        "$pkgdir/usr/share/applications" "$pkgdir/usr/share/pixmaps"
+    cp -r "$root/launcher.py" "$root/ui" "$root/lang" "$pkgdir/usr/share/kalilauncher/"
+    # config/ trafia jako domyślny (kopiowany do ~/Documents/KaliLauncher/config przy pierwszym starcie)
+    cp -r "$root/config" "$pkgdir/usr/share/kalilauncher/config_default"
+    install -m755 "$here/kalilauncher.sh" "$pkgdir/usr/bin/kalilauncher"
+    install -m644 "$here/kalilauncher.desktop" "$pkgdir/usr/share/applications/kalilauncher.desktop"
+    install -m644 "$root/ui/app_icon.png" "$pkgdir/usr/share/pixmaps/kalilauncher.png"
+}
